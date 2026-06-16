@@ -1,0 +1,1194 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maharaj Cyber Center Hub — All Online Services Under One Roof</title>
+    <meta name="description" content="Maharaj Cyber Center Hub offers 30+ digital services including Aadhaar, PAN Card, certificates, printing, money transfer, and more. Fast, reliable, and secure.">
+    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { inter: ['Inter', 'sans-serif'], outfit: ['Outfit', 'sans-serif'] },
+                    colors: {
+                        navy: { 800: '#1e293b', 900: '#0f172a', 950: '#020617' },
+                        brand: { 50: '#eff6ff', 100: '#dbeafe', 200: '#bfdbfe', 400: '#60a5fa', 500: '#3b82f6', 600: '#2563eb', 700: '#1d4ed8' }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* ===== BASE ===== */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; overflow-x: hidden; }
+        ::selection { background: #2563eb; color: #fff; }
+
+        /* ===== PRELOADER ===== */
+        #preloader {
+            position: fixed; inset: 0; z-index: 9999;
+            background: #020617;
+            display: flex; align-items: center; justify-content: center;
+            transition: opacity 0.6s ease, visibility 0.6s ease;
+        }
+        #preloader.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+        .loader-ring {
+            width: 56px; height: 56px;
+            border: 3px solid rgba(59,130,246,0.15);
+            border-top: 3px solid #3b82f6;
+            border-radius: 50%;
+            animation: spin 0.9s linear infinite;
+        }
+        .loader-ring::after {
+            content: ''; position: absolute;
+            top: 6px; left: 6px; right: 6px; bottom: 6px;
+            border: 3px solid transparent;
+            border-top: 3px solid #60a5fa;
+            border-radius: 50%;
+            animation: spin 0.6s linear infinite reverse;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* ===== CUSTOM SCROLLBAR ===== */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0f172a; }
+        ::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #2563eb, #60a5fa); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: linear-gradient(180deg, #1d4ed8, #3b82f6); }
+
+        /* ===== ANIMATED HERO GRADIENT ===== */
+        .hero-gradient {
+            background: linear-gradient(-45deg, #020617, #0f172a, #1e3a5f, #1e40af, #0f172a);
+            background-size: 400% 400%;
+            animation: gradientShift 12s ease infinite;
+            position: relative;
+        }
+        @keyframes gradientShift {
+            0%   { background-position: 0% 50%; }
+            25%  { background-position: 100% 50%; }
+            50%  { background-position: 100% 0%; }
+            75%  { background-position: 0% 100%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* ===== HERO GRID OVERLAY ===== */
+        .hero-grid-overlay {
+            position: absolute; inset: 0; pointer-events: none;
+            background-image:
+                linear-gradient(rgba(59,130,246,0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(59,130,246,0.04) 1px, transparent 1px);
+            background-size: 60px 60px;
+            mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+            -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+        }
+
+        /* ===== PARTICLE CANVAS ===== */
+        #particles-canvas {
+            position: absolute; inset: 0; z-index: 1; pointer-events: none;
+        }
+
+        /* ===== TYPING ANIMATION ===== */
+        .typing-text {
+            display: inline;
+            border-right: 3px solid #60a5fa;
+            animation: blink-caret 0.75s step-end infinite;
+        }
+        @keyframes blink-caret { 50% { border-color: transparent; } }
+
+        /* ===== SHIMMER TEXT ===== */
+        .shimmer-text {
+            background: linear-gradient(90deg, #93c5fd 0%, #dbeafe 25%, #ffffff 50%, #dbeafe 75%, #93c5fd 100%);
+            background-size: 200% 100%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: shimmer 3s ease-in-out infinite;
+        }
+        @keyframes shimmer { 0%,100% { background-position: -200% 0; } 50% { background-position: 200% 0; } }
+
+        /* ===== GLOWING ORB (HERO) ===== */
+        .glow-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            animation: orbFloat 8s ease-in-out infinite;
+        }
+        .glow-orb-1 { width: 400px; height: 400px; background: rgba(37,99,235,0.15); top: -10%; right: -5%; animation-delay: 0s; }
+        .glow-orb-2 { width: 300px; height: 300px; background: rgba(96,165,250,0.12); bottom: -5%; left: -5%; animation-delay: 3s; }
+        .glow-orb-3 { width: 250px; height: 250px; background: rgba(6,182,212,0.1); top: 40%; left: 30%; animation-delay: 5s; }
+        @keyframes orbFloat {
+            0%,100% { transform: translate(0,0) scale(1); }
+            33%     { transform: translate(30px,-20px) scale(1.1); }
+            66%     { transform: translate(-20px,15px) scale(0.95); }
+        }
+
+        /* ===== NAV GLASSMORPHISM ===== */
+        .nav-glass {
+            background: rgba(255,255,255,0.75);
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            border-bottom: 1px solid rgba(148,163,184,0.2);
+        }
+        .nav-glass.scrolled {
+            background: rgba(255,255,255,0.92);
+            box-shadow: 0 4px 30px rgba(0,0,0,0.06), 0 1px 3px rgba(0,0,0,0.04);
+        }
+
+        /* ===== NAV LINK UNDERLINE ===== */
+        .nav-link { position: relative; }
+        .nav-link::after {
+            content: ''; position: absolute; bottom: -4px; left: 50%; width: 0; height: 2.5px;
+            background: linear-gradient(90deg, #2563eb, #60a5fa);
+            border-radius: 2px; transition: all 0.35s cubic-bezier(.4,0,.2,1);
+            transform: translateX(-50%);
+        }
+        .nav-link:hover::after { width: 100%; }
+
+        /* ===== MAGNETIC BUTTON ===== */
+        .magnetic-btn {
+            position: relative; overflow: hidden;
+            transition: transform 0.3s cubic-bezier(.4,0,.2,1), box-shadow 0.3s ease;
+        }
+        .magnetic-btn::before {
+            content: ''; position: absolute; inset: 0;
+            background: linear-gradient(135deg, rgba(255,255,255,0.2), transparent);
+            opacity: 0; transition: opacity 0.3s ease;
+        }
+        .magnetic-btn:hover::before { opacity: 1; }
+        .magnetic-btn:hover { transform: translateY(-3px); }
+
+        /* ===== RIPPLE ON CTA ===== */
+        .ripple-btn { position: relative; overflow: hidden; }
+        .ripple-btn .ripple-effect {
+            position: absolute; border-radius: 50%;
+            background: rgba(255,255,255,0.35);
+            transform: scale(0); animation: ripple 0.6s linear;
+            pointer-events: none;
+        }
+        @keyframes ripple { to { transform: scale(4); opacity: 0; } }
+
+        /* ===== CTA GLOW PULSE ===== */
+        .cta-glow {
+            animation: ctaGlow 2.5s ease-in-out infinite;
+        }
+        @keyframes ctaGlow {
+            0%,100% { box-shadow: 0 0 0 0 rgba(37,99,235,0.5), 0 8px 25px -5px rgba(37,99,235,0.3); }
+            50%     { box-shadow: 0 0 0 10px rgba(37,99,235,0), 0 12px 35px -5px rgba(37,99,235,0.4); }
+        }
+
+        /* ===== STAT COUNTER GLOW ===== */
+        .stat-card {
+            position: relative; overflow: hidden;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+        .stat-card::before {
+            content: ''; position: absolute; inset: -1px;
+            background: linear-gradient(135deg, rgba(59,130,246,0.3), transparent, rgba(96,165,250,0.2));
+            border-radius: inherit; z-index: -1;
+            opacity: 0; transition: opacity 0.4s ease;
+        }
+        .stat-card:hover { transform: translateY(-4px); border-color: rgba(96,165,250,0.4); }
+        .stat-card:hover::before { opacity: 1; }
+
+        /* ===== SERVICE CARD 3D ===== */
+        .service-card {
+            position: relative; overflow: hidden;
+            transition: transform 0.4s cubic-bezier(.4,0,.2,1), box-shadow 0.4s cubic-bezier(.4,0,.2,1), border-color 0.3s ease;
+            transform-style: preserve-3d; perspective: 800px;
+        }
+        .service-card::before {
+            content: ''; position: absolute; top: 0; left: -75%;
+            width: 50%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.08), transparent);
+            transform: skewX(-20deg);
+            transition: left 0.6s ease;
+        }
+        .service-card:hover::before { left: 125%; }
+        .service-card:hover {
+            transform: translateY(-8px) rotateX(2deg);
+            box-shadow:
+                0 25px 50px -12px rgba(37,99,235,0.15),
+                0 0 0 1px rgba(37,99,235,0.08);
+            border-color: rgba(37,99,235,0.25);
+        }
+
+        /* ===== SERVICE ICON RING ANIMATION ===== */
+        .icon-box {
+            position: relative;
+            transition: transform 0.4s cubic-bezier(.34,1.56,.64,1), background-color 0.3s ease;
+        }
+        .icon-box::after {
+            content: ''; position: absolute; inset: -4px;
+            border: 2px solid transparent; border-radius: 16px;
+            transition: border-color 0.3s ease, transform 0.3s ease;
+        }
+        .service-card:hover .icon-box {
+            transform: scale(1.1) rotate(-5deg);
+        }
+        .service-card:hover .icon-box::after {
+            border-color: rgba(37,99,235,0.2);
+            transform: scale(1.1);
+        }
+
+        /* ===== SCROLL REVEAL ===== */
+        .reveal {
+            opacity: 0; transform: translateY(40px);
+            transition: opacity 0.8s cubic-bezier(.4,0,.2,1), transform 0.8s cubic-bezier(.4,0,.2,1);
+        }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+        .reveal-left { opacity: 0; transform: translateX(-50px); transition: all 0.8s cubic-bezier(.4,0,.2,1); }
+        .reveal-left.visible { opacity: 1; transform: translateX(0); }
+        .reveal-right { opacity: 0; transform: translateX(50px); transition: all 0.8s cubic-bezier(.4,0,.2,1); }
+        .reveal-right.visible { opacity: 1; transform: translateX(0); }
+        .reveal-scale { opacity: 0; transform: scale(0.85); transition: all 0.7s cubic-bezier(.4,0,.2,1); }
+        .reveal-scale.visible { opacity: 1; transform: scale(1); }
+
+        /* ===== SECTION DIVIDER WAVE ===== */
+        .wave-divider {
+            position: relative; margin-top: -1px;
+        }
+        .wave-divider svg { display: block; width: 100%; height: auto; }
+
+        /* ===== GRADIENT BORDER CARD (WHY-US) ===== */
+        .gradient-border-card {
+            position: relative; border-radius: 24px; padding: 2px;
+            background: linear-gradient(135deg, #2563eb, #06b6d4, #2563eb);
+            background-size: 200% 200%;
+            animation: borderGradient 4s ease infinite;
+        }
+        .gradient-border-card > div { background: #fff; border-radius: 22px; }
+        @keyframes borderGradient {
+            0%,100% { background-position: 0% 50%; }
+            50%     { background-position: 100% 50%; }
+        }
+
+        /* ===== CHECK ITEM ANIMATION ===== */
+        .check-item {
+            position: relative; padding-left: 0;
+            transition: transform 0.3s ease;
+        }
+        .check-item:hover { transform: translateX(6px); }
+        .check-icon {
+            transition: transform 0.3s cubic-bezier(.34,1.56,.64,1), background-color 0.3s ease;
+        }
+        .check-item:hover .check-icon {
+            transform: scale(1.15);
+            background-color: #16a34a;
+        }
+        .check-item:hover .check-icon i { color: #fff !important; }
+
+        /* ===== CTA BAND ANIMATED BG ===== */
+        .cta-band {
+            background: linear-gradient(-45deg, #020617, #1e3a5f, #1e40af, #0e7490);
+            background-size: 300% 300%;
+            animation: gradientShift 10s ease infinite;
+            position: relative; overflow: hidden;
+        }
+        .cta-band::before {
+            content: ''; position: absolute; inset: 0;
+            background-image:
+                radial-gradient(circle at 20% 80%, rgba(59,130,246,0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(6,182,212,0.12) 0%, transparent 50%);
+        }
+
+        /* ===== FLOATING WHATSAPP ===== */
+        .whatsapp-float {
+            animation: waFloat 3s ease-in-out infinite;
+            position: relative;
+        }
+        .whatsapp-float::before {
+            content: ''; position: absolute; inset: -6px;
+            border-radius: 50%;
+            background: rgba(34,197,94,0.3);
+            animation: waPulse 2s ease-in-out infinite;
+            z-index: -1;
+        }
+        @keyframes waFloat { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+        @keyframes waPulse { 0%,100% { transform: scale(1); opacity: 0.5; } 50% { transform: scale(1.3); opacity: 0; } }
+
+        /* ===== ICON FLOAT ===== */
+        .icon-float { animation: iconBob 3s ease-in-out infinite; }
+        @keyframes iconBob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+        /* ===== HERO BADGE SHIMMER ===== */
+        .badge-shimmer {
+            position: relative; overflow: hidden;
+        }
+        .badge-shimmer::after {
+            content: ''; position: absolute; top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+            animation: badgeShimmer 3s ease-in-out infinite;
+        }
+        @keyframes badgeShimmer { 0% { left: -100%; } 50%,100% { left: 100%; } }
+
+        /* ===== FOOTER SOCIAL GLOW ===== */
+        .social-icon {
+            transition: all 0.35s cubic-bezier(.4,0,.2,1);
+        }
+        .social-icon:hover {
+            transform: translateY(-4px) scale(1.1);
+            box-shadow: 0 8px 25px -5px rgba(37,99,235,0.4);
+        }
+
+        /* ===== FOOTER MAP HOVER ===== */
+        .map-container {
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+        .map-container:hover {
+            transform: scale(1.02);
+            box-shadow: 0 20px 40px -12px rgba(37,99,235,0.2);
+        }
+
+        /* ===== STAGGER DELAY UTILITY ===== */
+        .stagger-1 { transition-delay: 0.05s; }
+        .stagger-2 { transition-delay: 0.1s; }
+        .stagger-3 { transition-delay: 0.15s; }
+        .stagger-4 { transition-delay: 0.2s; }
+        .stagger-5 { transition-delay: 0.25s; }
+        .stagger-6 { transition-delay: 0.3s; }
+        .stagger-7 { transition-delay: 0.35s; }
+        .stagger-8 { transition-delay: 0.4s; }
+
+        /* ===== TOPBAR MARQUEE ===== */
+        .topbar-shine {
+            position: relative; overflow: hidden;
+        }
+        .topbar-shine::after {
+            content: ''; position: absolute; top: 0; left: -100%;
+            width: 50%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.05), transparent);
+            animation: topbarShine 5s ease-in-out infinite;
+        }
+        @keyframes topbarShine { 0% { left: -100%; } 50%,100% { left: 150%; } }
+
+        /* ===== MOBILE MENU SLIDE ===== */
+        .mobile-menu-anim {
+            max-height: 0; overflow: hidden;
+            transition: max-height 0.4s cubic-bezier(.4,0,.2,1), opacity 0.3s ease;
+            opacity: 0;
+        }
+        .mobile-menu-anim.open { max-height: 400px; opacity: 1; }
+
+        /* ===== PRINT OPTIMIZATION ===== */
+        @media print {
+            .hero-gradient, .cta-band { background: #1e293b !important; animation: none !important; }
+            #particles-canvas, .glow-orb, .whatsapp-float, #preloader { display: none !important; }
+        }
+
+        /* ===== REDUCE MOTION ===== */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased">
+
+    <!-- ========== PRELOADER ========== -->
+    <div id="preloader">
+        <div class="relative">
+            <div class="loader-ring"></div>
+        </div>
+    </div>
+
+    <!-- ========== TOP BAR ========== -->
+    <div class="topbar-shine bg-navy-950 text-white text-sm py-2.5 hidden sm:block relative z-50">
+        <div class="max-w-7xl mx-auto px-4 flex justify-between items-center">
+            <div class="flex items-center gap-5">
+                <span class="flex items-center gap-1.5 opacity-80"><i class="fa-regular fa-clock text-brand-400"></i> Mon – Sun: 9:00 AM – 10:00 PM</span>
+                <span class="hidden md:flex items-center gap-1.5 opacity-80"><i class="fa-regular fa-envelope text-brand-400"></i> cybercenterhub1@gmail.com</span>
+            </div>
+            <a href="tel:+919019891714" class="ripple-btn inline-flex items-center gap-2 bg-gradient-to-r from-brand-600 to-brand-500 hover:from-brand-700 hover:to-brand-600 text-white px-5 py-1.5 rounded-full text-xs font-bold tracking-wide transition-all shadow-lg shadow-brand-600/20">
+                <i class="fa-solid fa-phone fa-shake"></i> Call Now: +91 9019891714
+            </a>
+        </div>
+    </div>
+
+    <!-- ========== NAVBAR ========== -->
+    <nav id="navbar" class="sticky top-0 z-50 nav-glass transition-all duration-500">
+        <div class="max-w-7xl mx-auto px-4 py-3.5 flex justify-between items-center">
+            <!-- Logo -->
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="relative w-11 h-11 flex items-center justify-center group-hover:scale-110 transition-all duration-300">
+                    <img src="logo.png" alt="Maharaj Cyber Center Hub Logo" class="w-full h-full object-contain filter drop-shadow-sm">
+                </div>
+                <div class="leading-tight">
+                    <span class="block text-base md:text-lg font-extrabold text-navy-900 tracking-tight font-outfit" style="font-family:'Outfit',sans-serif;">MAHARAJ CYBER</span>
+                    <span class="block text-[10px] md:text-xs font-bold text-brand-600 tracking-[0.25em] uppercase">Center Hub</span>
+                </div>
+            </a>
+            <!-- Desktop Nav Links -->
+            <div class="hidden md:flex items-center gap-8 text-sm font-semibold text-slate-600">
+                <a href="#services" class="nav-link hover:text-brand-600 transition-colors py-1">Services</a>
+                <a href="#why-us" class="nav-link hover:text-brand-600 transition-colors py-1">Why Us</a>
+                <a href="#contact" class="nav-link hover:text-brand-600 transition-colors py-1">Contact</a>
+                <a href="tel:+919019891714" class="ml-2 magnetic-btn inline-flex items-center gap-2 bg-navy-900 hover:bg-brand-700 text-white px-6 py-2.5 rounded-full text-sm font-bold transition-all cta-glow">
+                    <i class="fa-solid fa-phone"></i> Call Now
+                </a>
+            </div>
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-btn" class="md:hidden relative w-10 h-10 rounded-xl hover:bg-slate-100 flex items-center justify-center transition-colors" aria-label="Open menu">
+                <i class="fa-solid fa-bars text-xl text-navy-900 transition-transform duration-300"></i>
+            </button>
+        </div>
+        <!-- Mobile Dropdown -->
+        <div id="mobile-menu" class="md:hidden mobile-menu-anim border-t border-slate-100/60 bg-white/95 backdrop-blur-xl">
+            <div class="px-4 py-5 flex flex-col gap-1">
+                <a href="#services" class="mobile-nav-link text-slate-700 hover:text-brand-600 hover:bg-brand-50 font-semibold py-3 px-4 rounded-xl transition-all">Services</a>
+                <a href="#why-us" class="mobile-nav-link text-slate-700 hover:text-brand-600 hover:bg-brand-50 font-semibold py-3 px-4 rounded-xl transition-all">Why Us</a>
+                <a href="#contact" class="mobile-nav-link text-slate-700 hover:text-brand-600 hover:bg-brand-50 font-semibold py-3 px-4 rounded-xl transition-all">Contact</a>
+                <a href="tel:+919019891714" class="mt-3 flex items-center justify-center gap-2 bg-gradient-to-r from-brand-600 to-brand-500 text-white py-3.5 rounded-xl font-bold transition-all hover:shadow-lg hover:shadow-brand-500/30">
+                    <i class="fa-solid fa-phone"></i> Call Now: +91 9019891714
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ========== HERO SECTION ========== -->
+    <section class="hero-gradient relative overflow-hidden min-h-[90vh] flex items-center">
+        <!-- Particle Canvas -->
+        <canvas id="particles-canvas"></canvas>
+        <!-- Glow Orbs -->
+        <div class="glow-orb glow-orb-1"></div>
+        <div class="glow-orb glow-orb-2"></div>
+        <div class="glow-orb glow-orb-3"></div>
+        <!-- Grid Overlay -->
+        <div class="hero-grid-overlay"></div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 py-20 md:py-32 lg:py-40 w-full">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <!-- Left: Text -->
+                <div class="text-center lg:text-left">
+                    <div class="badge-shimmer inline-flex items-center gap-2 bg-white/10 backdrop-blur-md border border-white/15 text-blue-200 text-xs font-bold px-5 py-2.5 rounded-full mb-8">
+                        <span class="w-2 h-2 bg-green-400 rounded-full animate-pulse shadow-lg shadow-green-400/50"></span>
+                        Trusted by 1000+ Customers
+                    </div>
+                    <h1 class="text-4xl md:text-5xl lg:text-[3.5rem] xl:text-[4rem] font-black text-white leading-[1.1] mb-6 tracking-tight" style="font-family:'Outfit',sans-serif;">
+                        All Online Services <br>
+                        <span class="shimmer-text" id="hero-typed">Under One Roof.</span>
+                    </h1>
+                    <p class="text-slate-300/90 text-lg md:text-xl max-w-xl mx-auto lg:mx-0 mb-10 leading-relaxed">
+                        Experience fast, reliable, and <strong class="text-white font-semibold">secure digital transactions</strong> — from Aadhaar &amp; PAN services to printing, certificates, and beyond.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                        <a href="#services" class="ripple-btn magnetic-btn inline-flex items-center justify-center gap-2.5 bg-gradient-to-r from-brand-600 to-brand-500 hover:from-brand-700 hover:to-brand-600 text-white px-8 py-4 rounded-xl text-base font-bold shadow-xl shadow-brand-600/30 transition-all">
+                            <i class="fa-solid fa-th-large"></i> View Services
+                        </a>
+                        <a href="https://wa.me/919019891714?text=Hello%20Maharaj%20Cyber%20Center%20Hub%2C%20I%20need%20help%20with%20a%20service." target="_blank" rel="noopener"
+                           class="ripple-btn magnetic-btn inline-flex items-center justify-center gap-2.5 bg-gradient-to-r from-green-500 to-emerald-500 hover:from-green-600 hover:to-emerald-600 text-white px-8 py-4 rounded-xl text-base font-bold shadow-xl shadow-green-500/30 transition-all">
+                            <i class="fa-brands fa-whatsapp text-xl"></i> WhatsApp Us
+                        </a>
+                    </div>
+                </div>
+                <!-- Right: Illustration -->
+                <div class="hidden lg:flex justify-center items-center">
+                    <div class="relative">
+                        <!-- Outer ring -->
+                        <div class="w-80 h-80 rounded-full flex items-center justify-center border border-white/10 relative" style="background: radial-gradient(circle at 30% 30%, rgba(37,99,235,0.2), rgba(6,182,212,0.1), transparent);">
+                            <!-- Rotating ring -->
+                            <div class="absolute inset-0 rounded-full border border-dashed border-white/10" style="animation: spin 25s linear infinite;"></div>
+                            <!-- Inner ring -->
+                            <div class="w-56 h-56 rounded-full flex items-center justify-center border border-white/10 relative" style="background: radial-gradient(circle, rgba(37,99,235,0.25), transparent);">
+                                <div class="absolute inset-0 rounded-full border border-dashed border-white/8" style="animation: spin 18s linear infinite reverse;"></div>
+                                <img src="logo.png" alt="Maharaj Cyber Center Hub Logo" class="w-36 h-36 object-contain icon-float filter drop-shadow-2xl">
+                            </div>
+                        </div>
+                        <!-- Floating glass cards -->
+                        <div class="absolute -top-6 right-4 bg-white/10 backdrop-blur-xl p-4 rounded-2xl border border-white/15 shadow-2xl" style="animation: iconBob 3.5s ease-in-out infinite 0.5s;">
+                            <i class="fa-solid fa-id-card text-2xl text-blue-300 drop-shadow-lg"></i>
+                        </div>
+                        <div class="absolute bottom-6 -left-6 bg-white/10 backdrop-blur-xl p-4 rounded-2xl border border-white/15 shadow-2xl" style="animation: iconBob 4s ease-in-out infinite 1s;">
+                            <i class="fa-solid fa-print text-2xl text-cyan-300 drop-shadow-lg"></i>
+                        </div>
+                        <div class="absolute top-1/2 -right-8 bg-white/10 backdrop-blur-xl p-4 rounded-2xl border border-white/15 shadow-2xl" style="animation: iconBob 3s ease-in-out infinite 1.5s;">
+                            <i class="fa-solid fa-certificate text-2xl text-emerald-300 drop-shadow-lg"></i>
+                        </div>
+                        <div class="absolute -bottom-2 right-16 bg-white/10 backdrop-blur-xl p-4 rounded-2xl border border-white/15 shadow-2xl" style="animation: iconBob 3.8s ease-in-out infinite 2s;">
+                            <i class="fa-solid fa-money-bill-transfer text-2xl text-amber-300 drop-shadow-lg"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats bar -->
+            <div class="mt-16 md:mt-24 grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
+                <div class="stat-card text-center p-5 bg-white/[0.06] backdrop-blur-md rounded-2xl border border-white/10 reveal stagger-1">
+                    <div class="text-3xl md:text-4xl font-black text-white mb-1 counter" data-target="30" data-suffix="+">0</div>
+                    <div class="text-sm text-slate-400 font-medium tracking-wide">Services Offered</div>
+                </div>
+                <div class="stat-card text-center p-5 bg-white/[0.06] backdrop-blur-md rounded-2xl border border-white/10 reveal stagger-2">
+                    <div class="text-3xl md:text-4xl font-black text-white mb-1 counter" data-target="1000" data-suffix="+">0</div>
+                    <div class="text-sm text-slate-400 font-medium tracking-wide">Happy Customers</div>
+                </div>
+                <div class="stat-card text-center p-5 bg-white/[0.06] backdrop-blur-md rounded-2xl border border-white/10 reveal stagger-3">
+                    <div class="text-3xl md:text-4xl font-black text-white mb-1 counter" data-target="7" data-suffix="">0</div>
+                    <div class="text-sm text-slate-400 font-medium tracking-wide">Days a Week</div>
+                </div>
+                <div class="stat-card text-center p-5 bg-white/[0.06] backdrop-blur-md rounded-2xl border border-white/10 reveal stagger-4">
+                    <div class="text-3xl md:text-4xl font-black text-white mb-1 counter" data-target="13" data-suffix="h">0</div>
+                    <div class="text-sm text-slate-400 font-medium tracking-wide">Daily Availability</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Wave Divider -->
+    <div class="wave-divider">
+        <svg viewBox="0 0 1440 80" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+            <path d="M0,40 C360,80 720,0 1080,40 C1260,60 1380,50 1440,40 L1440,80 L0,80 Z" fill="#ffffff"/>
+        </svg>
+    </div>
+
+    <!-- ========== SERVICES SECTION ========== -->
+    <section id="services" class="py-20 md:py-28 bg-white relative">
+        <div class="max-w-7xl mx-auto px-4">
+            <!-- Section Header -->
+            <div class="text-center mb-16 reveal">
+                <span class="inline-block bg-brand-50 text-brand-600 text-xs font-bold tracking-[0.2em] uppercase px-5 py-2.5 rounded-full mb-5 border border-brand-100">What We Offer</span>
+                <h2 class="text-3xl md:text-4xl lg:text-5xl font-black text-navy-900 mb-4 tracking-tight" style="font-family:'Outfit',sans-serif;">Our Comprehensive Services</h2>
+                <p class="text-slate-500 max-w-2xl mx-auto text-lg">From government documentation to digital solutions — we handle everything so you don't have to.</p>
+                <div class="mt-6 w-20 h-1.5 bg-gradient-to-r from-brand-600 to-cyan-400 rounded-full mx-auto"></div>
+            </div>
+
+            <!-- Services Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 md:gap-6" id="services-grid">
+
+                <div class="service-card bg-white border border-slate-200/80 rounded-2xl p-6 flex items-start gap-4 group reveal">
+                    <div class="icon-box flex-shrink-0 w-12 h-12 bg-brand-50 group-hover:bg-brand-600 rounded-xl flex items-center justify-center transition-colors duration-300">
+                        <i class="fa-solid fa-fingerprint text-xl text-brand-600 group-hover:text-white transition-colors duration-300"></i>
+                    </div>
+                    <div><h3 class="font-bold text-navy-900 mb-1">Aadhaar Services</h3><p class="text-sm text-slate-500">Enrollment, update, correction &amp; linking</p></div>
+                </div>
+
+                <div class="service-card bg-white border border-slate-200/80 rounded-2xl p-6 flex items-start gap-4 group reveal">
+                    <div class="icon-box flex-shrink-0 w-12 h-12 bg-amber-50 group-hover:bg-amber-500 rounded-xl flex items-center justify-center transition-colors duration-300">
+                        <i class="fa-solid fa-address-card text-xl text-amber-600 group-hover:text-white transition-colors duration-300"></i>
+                    </div>
+                    <div><h3 class="font-bold text-navy-900 mb-1">PAN Card Services</h3><p class="text-sm text-slate-500">New PAN, corrections &amp; reprints</p></div>
+                </div>
+
+                <div class="service-card bg-white border border-slate-200/80 rounded-2xl p-6 flex items-start gap-4 group reveal">
+                    <div class="icon-box flex-shrink-0 w-12 h-12 bg-indigo-50 group-hover:bg-indigo-600 rounded-xl flex items-center justify-center transition-colors duration-300">
+                        <i class="fa-solid fa-person-booth text-xl text-indigo-600 group-hover:text-white transition-colors duration-300"></i>
+                    </div>
+                    <div><h3 class="font-bold text-navy-900 mb-1">Voter ID Services</h3><p class="text-sm text-slate-500">New voter ID &amp; address updates</p></div>
+                </div>
+
+                <div class="service-card bg-white border border-slate-200/80 rounded-2xl p-6 flex items-start gap-4 group reveal">
+                    <div class="icon-box flex-shrink-0 w-12 h-12 bg-emerald-50 group-hover:bg-emerald-600 rounded-xl flex items-center justify-center transition-colors duration-300">
+                        <i class="fa-solid fa-car text-xl text-emerald-600 group-hover:text-white transition-colors duration-300"></i>
+                    </div>
+                    <div><h3 class="font-bold text-navy-900 mb-1">Driving License Services</h3><p class="text-sm text-slate-500">Learner's, permanent &amp; renewal</p></div>
+                </div>
+
+                <div class="service-card bg-white border border-slate-200/80 rounded-2xl p-6 flex items-start gap-4 group reveal">
+                    <div class="icon-box flex-shrink-0 w-12 h-12 bg-cyan-50 group-hover:bg-cyan-600 rounded-xl flex items-center justify-center transition-colors duration-300">
+                        <i class="fa-solid fa-file-invoice-dollar text-xl text-cyan-600 group-hover:text-white transition-colors duration-300"></i>
+                    </div>
+                    <div><h3 class="font-bold text-navy-900 mb-1">Income Certificate</h3><p class="text-sm text-slate-500">Online application &amp; processing</p></div>
+                </div>
+
+                <div class="service-card bg-white border border-slate-200/80 rounded-2xl p-6 flex items-start gap-4 group reveal">
+                    <div class="icon-box flex-shrink-0 w-12 h-12 bg-purple-50 group-hover:bg-purple-600 rounded-xl flex items-center justify-center transition-colors duration-300">
+                        <i class="fa-solid fa-scroll text-xl text-purple-600 group-hover:text-white transition-colors duration-300"></i>
+                    </div>
+                    <div><h3 class="font-bold text-navy-900 mb-1">Caste Certificate</h3><p class="text-sm text-slate-500">Application &amp; documentation</p></div>
+                </div>
+
+                <div class="service-card bg-white border border-slate-200/80 rounded-2xl p-6 flex items-start gap-4 group reveal">
+                    <div class="icon-box flex-shrink-0 w-12 h-12 bg-pink-50 group-hover:bg-pink-600 rounded-xl flex items-center justify-center transition-colors duration-300">
+                        <i class="fa-solid fa-heart text-xl text-pink-500 group-hover:text-white transition-colors duration-300"></i>
+                    </div>
+                    <div><h3 class="font-bold text-navy-900 mb-1">Marriage Certificate</h3><p class="text-sm text-slate-500">Registration &amp; certificate issuance</p></div>
+                </div>
+
+                <div class="service-card bg-white border border-slate-200/80 rounded-2xl p-6 flex items-start gap-4 group reveal">
+                    <div class="icon-box flex-shrink-0 w-12 h-12 bg-slate-100 group-hover:bg-slate-700 rounded-xl flex items-center justify-center transition-colors duration-300">
+                        <i class="fa-solid fa-user-shield text-xl text-slate-600 group-hover:text-white transition-colors duration-300"></i>
+                    </div>
+                    <div><h3 class="font-bold text-navy-900 mb-1">Police Verification</h3><p class="text-sm text-slate-500">Passport &amp; employment verification</p></div>
+                </div>
+
+                <div class="service-card bg-white border border-slate-200/80 rounded-2xl p-6 flex items-start gap-4 group reveal">
+                    <div class="icon-box flex-shrink-0 w-12 h-12 bg-teal-50 group-hover:bg-teal-600 rounded-xl flex items-center justify-center transition-colors duration-300">
+                        <i class="fa-solid fa-hospital text-xl text-teal-600 group-hover:text-white transition-colors duration-300"></i>
+                    </div>
+                    <div><h3 class="font-bold text-navy-900 mb-1">Ayushman Health Card</h3><p class="text-sm text-slate-500">Health card enrollment &amp; support</p></div>
+                </div>
+
+                <div class="service-card bg-white border border-slate-200/80 rounded-2xl p-6 flex items-start gap-4 group reveal">
+                    <div class="icon-box flex-shrink-0 w-12 h-12 bg-orange-50 group-hover:bg-orange-500 rounded-xl flex items-center justify-center transition-colors duration-300">
+                        <i class="fa-solid fa-hard-hat text-xl text-orange-500 group-hover:text-white transition-colors duration-300"></i>
+                    </div>
+                    <div><h3 class="font-bold text-navy-900 mb-1">E-Shram Card</h3><p class="text-sm text-slate-500">Unorganized worker registration</p></div>
+                </div>
+
+                <div class="service-card bg-white border border-slate-200/80 rounded-2xl p-6 flex items-start gap-4 group reveal">
+                    <div class="icon-box flex-shrink-0 w-12 h-12 bg-lime-50 group-hover:bg-lime-600 rounded-xl flex items-center justify-center transition-colors duration-300">
+                        <i class="fa-solid fa-wheat-awn text-xl text-lime-600 group-hover:text-white transition-colors duration-300"></i>
+                    </div>
+                    <div><h3 class="font-bold text-navy-900 mb-1">Ration Card</h3><p class="text-sm text-slate-500">New card, additions &amp; corrections</p></div>
+                </div>
+
+                <div class="service-card bg-white border border-slate-200/80 rounded-2xl p-6 flex items-start gap-4 group reveal">
+                    <div class="icon-box flex-shrink-0 w-12 h-12 bg-violet-50 group-hover:bg-violet-600 rounded-xl flex items-center justify-center transition-colors duration-300">
+                        <i class="fa-solid fa-graduation-cap text-xl text-violet-600 group-hover:text-white transition-colors duration-300"></i>
+                    </div>
+                    <div><h3 class="font-bold text-navy-900 mb-1">Scholarship Applications</h3><p class="text-sm text-slate-500">State &amp; central scholarship forms</p></div>
+                </div>
+
+                <div class="service-card bg-white border border-slate-200/80 rounded-2xl p-6 flex items-start gap-4 group reveal">
+                    <div class="icon-box flex-shrink-0 w-12 h-12 bg-green-50 group-hover:bg-green-600 rounded-xl flex items-center justify-center transition-colors duration-300">
+                        <i class="fa-solid fa-building-columns text-xl text-green-600 group-hover:text-white transition-colors duration-300"></i>
+                    </div>
+                    <div><h3 class="font-bold text-navy-900 mb-1">Bank Account &amp; KYC</h3><p class="text-sm text-slate-500">Account opening &amp; KYC updates</p></div>
+                </div>
+
+                <div class="service-card bg-white border border-slate-200/80 rounded-2xl p-6 flex items-start gap-4 group reveal">
+                    <div class="icon-box flex-shrink-0 w-12 h-12 bg-sky-50 group-hover:bg-sky-600 rounded-xl flex items-center justify-center transition-colors duration-300">
+                        <i class="fa-solid fa-piggy-bank text-xl text-sky-600 group-hover:text-white transition-colors duration-300"></i>
+                    </div>
+                    <div><h3 class="font-bold text-navy-900 mb-1">PF Services</h3><p class="text-sm text-slate-500">PF withdrawal, transfer &amp; claims</p></div>
+                </div>
+
+                <div class="service-card bg-white border border-slate-200/80 rounded-2xl p-6 flex items-start gap-4 group reveal">
+                    <div class="icon-box flex-shrink-0 w-12 h-12 bg-rose-50 group-hover:bg-rose-600 rounded-xl flex items-center justify-center transition-colors duration-300">
+                        <i class="fa-solid fa-ticket text-xl text-rose-500 group-hover:text-white transition-colors duration-300"></i>
+                    </div>
+                    <div><h3 class="font-bold text-navy-900 mb-1">Ticket Booking</h3><p class="text-sm text-slate-500">Railway, bus &amp; flight bookings</p></div>
+                </div>
+
+                <div class="service-card bg-white border border-slate-200/80 rounded-2xl p-6 flex items-start gap-4 group reveal">
+                    <div class="icon-box flex-shrink-0 w-12 h-12 bg-brand-50 group-hover:bg-brand-600 rounded-xl flex items-center justify-center transition-colors duration-300">
+                        <i class="fa-solid fa-money-bill-transfer text-xl text-brand-600 group-hover:text-white transition-colors duration-300"></i>
+                    </div>
+                    <div><h3 class="font-bold text-navy-900 mb-1">Money Transfer</h3><p class="text-sm text-slate-500">Instant domestic money transfers</p></div>
+                </div>
+
+                <div class="service-card bg-white border border-slate-200/80 rounded-2xl p-6 flex items-start gap-4 group reveal">
+                    <div class="icon-box flex-shrink-0 w-12 h-12 bg-blue-50 group-hover:bg-blue-600 rounded-xl flex items-center justify-center transition-colors duration-300">
+                        <i class="fa-solid fa-car-burst text-xl text-blue-600 group-hover:text-white transition-colors duration-300"></i>
+                    </div>
+                    <div><h3 class="font-bold text-navy-900 mb-1">Vehicle Insurance</h3><p class="text-sm text-slate-500">Two-wheeler &amp; four-wheeler insurance</p></div>
+                </div>
+
+                <div class="service-card bg-white border border-slate-200/80 rounded-2xl p-6 flex items-start gap-4 group reveal">
+                    <div class="icon-box flex-shrink-0 w-12 h-12 bg-fuchsia-50 group-hover:bg-fuchsia-600 rounded-xl flex items-center justify-center transition-colors duration-300">
+                        <i class="fa-solid fa-bullhorn text-xl text-fuchsia-600 group-hover:text-white transition-colors duration-300"></i>
+                    </div>
+                    <div><h3 class="font-bold text-navy-900 mb-1">Digital Marketing</h3><p class="text-sm text-slate-500">Social media &amp; online promotions</p></div>
+                </div>
+
+                <div class="service-card bg-white border border-slate-200/80 rounded-2xl p-6 flex items-start gap-4 group reveal">
+                    <div class="icon-box flex-shrink-0 w-12 h-12 bg-indigo-50 group-hover:bg-indigo-600 rounded-xl flex items-center justify-center transition-colors duration-300">
+                        <i class="fa-solid fa-file-lines text-xl text-indigo-600 group-hover:text-white transition-colors duration-300"></i>
+                    </div>
+                    <div><h3 class="font-bold text-navy-900 mb-1">Resume &amp; CV Preparation</h3><p class="text-sm text-slate-500">Professional resume writing</p></div>
+                </div>
+
+                <div class="service-card bg-white border border-slate-200/80 rounded-2xl p-6 flex items-start gap-4 group reveal">
+                    <div class="icon-box flex-shrink-0 w-12 h-12 bg-slate-100 group-hover:bg-slate-700 rounded-xl flex items-center justify-center transition-colors duration-300">
+                        <i class="fa-solid fa-keyboard text-xl text-slate-600 group-hover:text-white transition-colors duration-300"></i>
+                    </div>
+                    <div><h3 class="font-bold text-navy-900 mb-1">Typing &amp; Documentation</h3><p class="text-sm text-slate-500">Typing, formatting &amp; drafting</p></div>
+                </div>
+
+                <div class="service-card bg-white border border-slate-200/80 rounded-2xl p-6 flex items-start gap-4 group reveal">
+                    <div class="icon-box flex-shrink-0 w-12 h-12 bg-yellow-50 group-hover:bg-yellow-500 rounded-xl flex items-center justify-center transition-colors duration-300">
+                        <i class="fa-solid fa-layer-group text-xl text-yellow-600 group-hover:text-white transition-colors duration-300"></i>
+                    </div>
+                    <div><h3 class="font-bold text-navy-900 mb-1">Lamination Services</h3><p class="text-sm text-slate-500">Document &amp; card lamination</p></div>
+                </div>
+
+                <div class="service-card bg-white border border-slate-200/80 rounded-2xl p-6 flex items-start gap-4 group reveal">
+                    <div class="icon-box flex-shrink-0 w-12 h-12 bg-red-50 group-hover:bg-red-500 rounded-xl flex items-center justify-center transition-colors duration-300">
+                        <i class="fa-solid fa-palette text-xl text-red-500 group-hover:text-white transition-colors duration-300"></i>
+                    </div>
+                    <div><h3 class="font-bold text-navy-900 mb-1">Color Print &amp; Xerox</h3><p class="text-sm text-slate-500">High quality color &amp; B/W prints</p></div>
+                </div>
+
+                <div class="service-card bg-white border border-slate-200/80 rounded-2xl p-6 flex items-start gap-4 group reveal">
+                    <div class="icon-box flex-shrink-0 w-12 h-12 bg-emerald-50 group-hover:bg-emerald-600 rounded-xl flex items-center justify-center transition-colors duration-300">
+                        <i class="fa-solid fa-image text-xl text-emerald-600 group-hover:text-white transition-colors duration-300"></i>
+                    </div>
+                    <div><h3 class="font-bold text-navy-900 mb-1">Photo Printing</h3><p class="text-sm text-slate-500">Passport &amp; custom photo prints</p></div>
+                </div>
+
+                <div class="service-card bg-white border border-slate-200/80 rounded-2xl p-6 flex items-start gap-4 group reveal">
+                    <div class="icon-box flex-shrink-0 w-12 h-12 bg-orange-50 group-hover:bg-orange-600 rounded-xl flex items-center justify-center transition-colors duration-300">
+                        <i class="fa-solid fa-id-badge text-xl text-orange-600 group-hover:text-white transition-colors duration-300"></i>
+                    </div>
+                    <div><h3 class="font-bold text-navy-900 mb-1">PVC Card Printing</h3><p class="text-sm text-slate-500">ID cards, Aadhaar PVC &amp; more</p></div>
+                </div>
+
+                <div class="service-card bg-white border border-slate-200/80 rounded-2xl p-6 flex items-start gap-4 group reveal">
+                    <div class="icon-box flex-shrink-0 w-12 h-12 bg-cyan-50 group-hover:bg-cyan-600 rounded-xl flex items-center justify-center transition-colors duration-300">
+                        <i class="fa-solid fa-qrcode text-xl text-cyan-600 group-hover:text-white transition-colors duration-300"></i>
+                    </div>
+                    <div><h3 class="font-bold text-navy-900 mb-1">Scanning Services</h3><p class="text-sm text-slate-500">Document &amp; photo scanning</p></div>
+                </div>
+
+                <div class="service-card bg-white border border-slate-200/80 rounded-2xl p-6 flex items-start gap-4 group reveal">
+                    <div class="icon-box flex-shrink-0 w-12 h-12 bg-violet-50 group-hover:bg-violet-600 rounded-xl flex items-center justify-center transition-colors duration-300">
+                        <i class="fa-solid fa-stamp text-xl text-violet-600 group-hover:text-white transition-colors duration-300"></i>
+                    </div>
+                    <div><h3 class="font-bold text-navy-900 mb-1">E-Stamp Services</h3><p class="text-sm text-slate-500">E-stamp paper &amp; franking</p></div>
+                </div>
+
+                <div class="service-card bg-white border border-slate-200/80 rounded-2xl p-6 flex items-start gap-4 group reveal">
+                    <div class="icon-box flex-shrink-0 w-12 h-12 bg-teal-50 group-hover:bg-teal-600 rounded-xl flex items-center justify-center transition-colors duration-300">
+                        <i class="fa-solid fa-house-chimney text-xl text-teal-600 group-hover:text-white transition-colors duration-300"></i>
+                    </div>
+                    <div><h3 class="font-bold text-navy-900 mb-1">Real Estate Assistance</h3><p class="text-sm text-slate-500">Property documentation support</p></div>
+                </div>
+
+                <div class="service-card bg-white border border-slate-200/80 rounded-2xl p-6 flex items-start gap-4 group reveal">
+                    <div class="icon-box flex-shrink-0 w-12 h-12 bg-amber-50 group-hover:bg-amber-600 rounded-xl flex items-center justify-center transition-colors duration-300">
+                        <i class="fa-solid fa-gears text-xl text-amber-600 group-hover:text-white transition-colors duration-300"></i>
+                    </div>
+                    <div><h3 class="font-bold text-navy-900 mb-1">APS Services</h3><p class="text-sm text-slate-500">Application processing support</p></div>
+                </div>
+
+                <div class="service-card bg-white border border-slate-200/80 rounded-2xl p-6 flex items-start gap-4 group reveal">
+                    <div class="icon-box flex-shrink-0 w-12 h-12 bg-brand-50 group-hover:bg-brand-600 rounded-xl flex items-center justify-center transition-colors duration-300">
+                        <i class="fa-solid fa-desktop text-xl text-brand-600 group-hover:text-white transition-colors duration-300"></i>
+                    </div>
+                    <div><h3 class="font-bold text-navy-900 mb-1">Cyber Café Services</h3><p class="text-sm text-slate-500">Internet, browsing &amp; downloads</p></div>
+                </div>
+
+                <div class="service-card bg-white border border-slate-200/80 rounded-2xl p-6 flex items-start gap-4 group reveal">
+                    <div class="icon-box flex-shrink-0 w-12 h-12 bg-green-50 group-hover:bg-green-600 rounded-xl flex items-center justify-center transition-colors duration-300">
+                        <i class="fa-solid fa-pen-to-square text-xl text-green-600 group-hover:text-white transition-colors duration-300"></i>
+                    </div>
+                    <div><h3 class="font-bold text-navy-900 mb-1">Online Form Filling</h3><p class="text-sm text-slate-500">Government &amp; private forms</p></div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== WHY CHOOSE US SECTION ========== -->
+    <section id="why-us" class="py-20 md:py-28 bg-slate-50 relative overflow-hidden">
+        <!-- Background decoration -->
+        <div class="absolute top-0 right-0 w-96 h-96 bg-brand-100/30 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2 pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 w-80 h-80 bg-cyan-100/20 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2 pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 relative">
+            <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+                <!-- Left: Content -->
+                <div class="reveal-left">
+                    <span class="inline-block bg-brand-50 text-brand-600 text-xs font-bold tracking-[0.2em] uppercase px-5 py-2.5 rounded-full mb-5 border border-brand-100">Why Choose Us</span>
+                    <h2 class="text-3xl md:text-4xl lg:text-5xl font-black text-navy-900 mb-6 leading-tight tracking-tight" style="font-family:'Outfit',sans-serif;">
+                        Your Trusted Partner for<br>
+                        <span class="bg-gradient-to-r from-brand-600 to-cyan-500 bg-clip-text text-transparent">Digital Services</span>
+                    </h2>
+                    <p class="text-slate-500 text-lg mb-10 leading-relaxed">We are committed to delivering fast, accurate, and affordable digital services. With years of experience and a customer-first approach, we make every transaction seamless.</p>
+
+                    <div class="space-y-5">
+                        <div class="check-item flex items-start gap-4 p-3 rounded-xl hover:bg-white hover:shadow-md transition-all cursor-default">
+                            <div class="check-icon flex-shrink-0 w-10 h-10 bg-green-100 rounded-full flex items-center justify-center transition-all">
+                                <i class="fa-solid fa-check text-green-600 text-sm font-bold transition-colors"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-navy-900 mb-0.5">Fast &amp; Reliable Service</h3>
+                                <p class="text-sm text-slate-500">Get your work done quickly with our experienced team — no unnecessary delays.</p>
+                            </div>
+                        </div>
+                        <div class="check-item flex items-start gap-4 p-3 rounded-xl hover:bg-white hover:shadow-md transition-all cursor-default">
+                            <div class="check-icon flex-shrink-0 w-10 h-10 bg-green-100 rounded-full flex items-center justify-center transition-all">
+                                <i class="fa-solid fa-check text-green-600 text-sm font-bold transition-colors"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-navy-900 mb-0.5">Secure Digital Transactions</h3>
+                                <p class="text-sm text-slate-500">Your data and documents are handled with utmost privacy and security.</p>
+                            </div>
+                        </div>
+                        <div class="check-item flex items-start gap-4 p-3 rounded-xl hover:bg-white hover:shadow-md transition-all cursor-default">
+                            <div class="check-icon flex-shrink-0 w-10 h-10 bg-green-100 rounded-full flex items-center justify-center transition-all">
+                                <i class="fa-solid fa-check text-green-600 text-sm font-bold transition-colors"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-navy-900 mb-0.5">Affordable Charges</h3>
+                                <p class="text-sm text-slate-500">Premium quality services at the most competitive prices in the area.</p>
+                            </div>
+                        </div>
+                        <div class="check-item flex items-start gap-4 p-3 rounded-xl hover:bg-white hover:shadow-md transition-all cursor-default">
+                            <div class="check-icon flex-shrink-0 w-10 h-10 bg-green-100 rounded-full flex items-center justify-center transition-all">
+                                <i class="fa-solid fa-check text-green-600 text-sm font-bold transition-colors"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-navy-900 mb-0.5">Expert Customer Support</h3>
+                                <p class="text-sm text-slate-500">Friendly, knowledgeable staff ready to guide you through every process.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Visual Card -->
+                <div class="reveal-right flex justify-center">
+                    <div class="relative">
+                        <div class="gradient-border-card">
+                            <div class="p-8 md:p-10">
+                                <div class="text-center mb-8">
+                                    <div class="relative w-20 h-20 mx-auto mb-5">
+                                        <div class="absolute inset-0 bg-brand-500/20 rounded-2xl blur-xl"></div>
+                                        <div class="relative w-20 h-20 bg-gradient-to-br from-brand-600 to-blue-700 rounded-2xl flex items-center justify-center shadow-xl shadow-brand-500/30">
+                                            <i class="fa-solid fa-shield-halved text-4xl text-white"></i>
+                                        </div>
+                                    </div>
+                                    <h3 class="text-2xl font-black text-navy-900 mb-2" style="font-family:'Outfit',sans-serif;">Maharaj Cyber Center Hub</h3>
+                                    <p class="text-slate-500 text-sm">Your one-stop digital service center</p>
+                                </div>
+                                <div class="space-y-3">
+                                    <div class="flex items-center gap-3 bg-slate-50 p-3.5 rounded-xl hover:bg-brand-50 transition-colors">
+                                        <i class="fa-solid fa-clock text-brand-600"></i>
+                                        <span class="text-sm text-slate-700 font-medium">Open 7 days a week</span>
+                                    </div>
+                                    <div class="flex items-center gap-3 bg-slate-50 p-3.5 rounded-xl hover:bg-brand-50 transition-colors">
+                                        <i class="fa-solid fa-list-check text-brand-600"></i>
+                                        <span class="text-sm text-slate-700 font-medium">30+ services available</span>
+                                    </div>
+                                    <div class="flex items-center gap-3 bg-slate-50 p-3.5 rounded-xl hover:bg-brand-50 transition-colors">
+                                        <i class="fa-solid fa-users text-brand-600"></i>
+                                        <span class="text-sm text-slate-700 font-medium">1000+ happy customers</span>
+                                    </div>
+                                    <div class="flex items-center gap-3 bg-slate-50 p-3.5 rounded-xl hover:bg-brand-50 transition-colors">
+                                        <i class="fa-solid fa-star text-amber-500"></i>
+                                        <span class="text-sm text-slate-700 font-medium">Highly rated on Google</span>
+                                    </div>
+                                </div>
+                                <a href="tel:+919019891714" class="ripple-btn mt-8 w-full flex items-center justify-center gap-2 bg-gradient-to-r from-navy-900 to-brand-700 hover:from-brand-700 hover:to-brand-600 text-white py-4 rounded-xl font-bold transition-all hover:-translate-y-0.5 shadow-lg shadow-navy-900/20">
+                                    <i class="fa-solid fa-phone"></i> Get in Touch
+                                </a>
+                            </div>
+                        </div>
+                        <!-- Decorative blobs -->
+                        <div class="absolute -z-10 -top-8 -right-8 w-44 h-44 bg-brand-200/40 rounded-full blur-2xl"></div>
+                        <div class="absolute -z-10 -bottom-8 -left-8 w-36 h-36 bg-cyan-200/40 rounded-full blur-2xl"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== CTA BAND ========== -->
+    <section class="cta-band py-20 md:py-24 relative">
+        <div class="relative z-10 max-w-4xl mx-auto px-4 text-center">
+            <div class="reveal">
+                <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md border border-white/15 text-blue-200 text-xs font-bold px-5 py-2 rounded-full mb-6">
+                    <i class="fa-solid fa-headset"></i> Ready to Help
+                </div>
+                <h2 class="text-3xl md:text-4xl lg:text-5xl font-black text-white mb-4 tracking-tight" style="font-family:'Outfit',sans-serif;">Need a Service? We're Just a Call Away.</h2>
+                <p class="text-slate-300/90 text-lg mb-10 max-w-2xl mx-auto">Visit us today or reach out via WhatsApp for instant support. We're open 7 days a week.</p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="tel:+919019891714" class="ripple-btn magnetic-btn inline-flex items-center justify-center gap-2.5 bg-white text-navy-900 hover:bg-slate-100 px-8 py-4 rounded-xl text-base font-bold shadow-xl transition-all">
+                        <i class="fa-solid fa-phone"></i> Call +91 9019891714
+                    </a>
+                    <a href="https://wa.me/919019891714?text=Hello%20Maharaj%20Cyber%20Center%20Hub%2C%20I%20need%20help%20with%20a%20service." target="_blank" rel="noopener"
+                       class="ripple-btn magnetic-btn inline-flex items-center justify-center gap-2.5 bg-gradient-to-r from-green-500 to-emerald-500 hover:from-green-600 hover:to-emerald-600 text-white px-8 py-4 rounded-xl text-base font-bold shadow-xl transition-all">
+                        <i class="fa-brands fa-whatsapp text-xl"></i> WhatsApp Us
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== FOOTER ========== -->
+    <footer id="contact" class="bg-navy-950 text-slate-300 pt-16 pb-8 relative overflow-hidden">
+        <!-- Footer glow -->
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-px bg-gradient-to-r from-transparent via-brand-500/50 to-transparent"></div>
+
+        <div class="max-w-7xl mx-auto px-4 relative">
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-12 mb-12">
+                <!-- Col 1: About -->
+                <div class="reveal">
+                    <div class="flex items-center gap-3 mb-5">
+                        <div class="w-11 h-11 flex items-center justify-center">
+                            <img src="logo.png" alt="Maharaj Cyber Center Hub Logo" class="w-full h-full object-contain filter drop-shadow-md">
+                        </div>
+                        <div class="leading-tight">
+                            <span class="block text-base font-extrabold text-white tracking-tight" style="font-family:'Outfit',sans-serif;">MAHARAJ CYBER</span>
+                            <span class="block text-[10px] font-bold text-brand-400 tracking-[0.25em] uppercase">Center Hub</span>
+                        </div>
+                    </div>
+                    <p class="text-sm text-slate-400 leading-relaxed mb-6">Your trusted one-stop center for all online services — from government documentation to digital solutions. We pride ourselves on speed, security, and affordability.</p>
+                    <div class="flex gap-3">
+                        <a href="#" class="social-icon w-10 h-10 bg-white/10 hover:bg-brand-600 rounded-xl flex items-center justify-center transition-all">
+                            <i class="fa-brands fa-facebook-f text-white"></i>
+                        </a>
+                        <a href="#" class="social-icon w-10 h-10 bg-white/10 hover:bg-gradient-to-br hover:from-purple-500 hover:to-pink-500 rounded-xl flex items-center justify-center transition-all">
+                            <i class="fa-brands fa-instagram text-white"></i>
+                        </a>
+                        <a href="https://wa.me/919019891714" target="_blank" rel="noopener" class="social-icon w-10 h-10 bg-white/10 hover:bg-green-600 rounded-xl flex items-center justify-center transition-all">
+                            <i class="fa-brands fa-whatsapp text-white"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Col 2: Contact Info -->
+                <div class="reveal">
+                    <h3 class="text-white font-bold text-lg mb-5 flex items-center gap-2">
+                        <div class="w-1.5 h-6 bg-gradient-to-b from-brand-500 to-cyan-400 rounded-full"></div>
+                        Contact Information
+                    </h3>
+                    <div class="space-y-4">
+                        <div class="flex items-start gap-3 group">
+                            <div class="flex-shrink-0 w-9 h-9 bg-white/10 group-hover:bg-brand-600 rounded-lg flex items-center justify-center mt-0.5 transition-colors">
+                                <i class="fa-solid fa-location-dot text-brand-400 group-hover:text-white text-sm transition-colors"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm font-semibold text-white">Our Address</p>
+                                <p class="text-sm text-slate-400">#1, Ramohalli Near Smart Point, Yashodamma Building, 1st Floor</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3 group">
+                            <div class="flex-shrink-0 w-9 h-9 bg-white/10 group-hover:bg-brand-600 rounded-lg flex items-center justify-center mt-0.5 transition-colors">
+                                <i class="fa-solid fa-phone text-brand-400 group-hover:text-white text-sm transition-colors"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm font-semibold text-white">Phone</p>
+                                <a href="tel:+919019891714" class="text-sm text-slate-400 hover:text-brand-400 transition-colors">+91 9019891714</a>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3 group">
+                            <div class="flex-shrink-0 w-9 h-9 bg-white/10 group-hover:bg-brand-600 rounded-lg flex items-center justify-center mt-0.5 transition-colors">
+                                <i class="fa-solid fa-envelope text-brand-400 group-hover:text-white text-sm transition-colors"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm font-semibold text-white">Email</p>
+                                <a href="mailto:cybercenterhub1@gmail.com" class="text-sm text-slate-400 hover:text-brand-400 transition-colors">cybercenterhub1@gmail.com</a>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3 group">
+                            <div class="flex-shrink-0 w-9 h-9 bg-white/10 group-hover:bg-brand-600 rounded-lg flex items-center justify-center mt-0.5 transition-colors">
+                                <i class="fa-solid fa-clock text-brand-400 group-hover:text-white text-sm transition-colors"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm font-semibold text-white">Working Hours</p>
+                                <p class="text-sm text-slate-400">Monday – Sunday | 9:00 AM – 10:00 PM</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Col 3: Map -->
+                <div class="reveal">
+                    <h3 class="text-white font-bold text-lg mb-5 flex items-center gap-2">
+                        <div class="w-1.5 h-6 bg-gradient-to-b from-brand-500 to-cyan-400 rounded-full"></div>
+                        Find Us Here
+                    </h3>
+                    <div class="rounded-2xl overflow-hidden border border-white/10 shadow-lg">
+                        <iframe
+                            src="https://www.google.com/maps/embed?pb=!1m13!1m8!1m3!1d3889.008932125209!2d77.418671!3d12.907147!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMTLCsDU0JzI1LjciTiA3N8KwMjUnMDcuMiJF!5e0!3m2!1sen!2sus!4v1781612943888!5m2!1sen!2sus"
+                            width="100%" height="220" style="border:0;" allowfullscreen="" loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade"
+                            title="Maharaj Cyber Center Hub Location">
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Bar -->
+            <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-sm text-slate-500">&copy; 2025 Maharaj Cyber Center Hub. All rights reserved.</p>
+                <p class="text-sm text-slate-500">Made with <i class="fa-solid fa-heart text-red-500 animate-pulse"></i> for our community</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========== FLOATING WHATSAPP BUTTON ========== -->
+    <a href="https://wa.me/919019891714?text=Hello%20Maharaj%20Cyber%20Center%20Hub%2C%20I%20need%20help%20with%20a%20service." target="_blank" rel="noopener"
+       class="whatsapp-float fixed bottom-6 right-6 z-50 w-[60px] h-[60px] bg-gradient-to-br from-green-500 to-emerald-600 rounded-full flex items-center justify-center shadow-2xl shadow-green-500/40 hover:scale-110 transition-transform"
+       aria-label="Chat on WhatsApp">
+        <i class="fa-brands fa-whatsapp text-white text-3xl"></i>
+    </a>
+
+    <!-- ========== SCRIPTS ========== -->
+    <script>
+    (function() {
+        'use strict';
+
+        // === PRELOADER ===
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('preloader').classList.add('hidden');
+            }, 600);
+        });
+
+        // === PARTICLE CANVAS ===
+        const canvas = document.getElementById('particles-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        let animFrameId;
+
+        function resizeCanvas() {
+            const hero = canvas.parentElement;
+            canvas.width = hero.offsetWidth;
+            canvas.height = hero.offsetHeight;
+        }
+
+        function createParticles() {
+            particles = [];
+            const count = Math.min(Math.floor((canvas.width * canvas.height) / 18000), 80);
+            for (let i = 0; i < count; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    r: Math.random() * 1.8 + 0.5,
+                    dx: (Math.random() - 0.5) * 0.4,
+                    dy: (Math.random() - 0.5) * 0.4,
+                    o: Math.random() * 0.5 + 0.15
+                });
+            }
+        }
+
+        function drawParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach((p, i) => {
+                p.x += p.dx; p.y += p.dy;
+                if (p.x < 0) p.x = canvas.width;
+                if (p.x > canvas.width) p.x = 0;
+                if (p.y < 0) p.y = canvas.height;
+                if (p.y > canvas.height) p.y = 0;
+
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(147, 197, 253, ${p.o})`;
+                ctx.fill();
+
+                // Draw connections
+                for (let j = i + 1; j < particles.length; j++) {
+                    const p2 = particles[j];
+                    const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
+                    if (dist < 120) {
+                        ctx.beginPath();
+                        ctx.moveTo(p.x, p.y);
+                        ctx.lineTo(p2.x, p2.y);
+                        ctx.strokeStyle = `rgba(147, 197, 253, ${0.08 * (1 - dist / 120)})`;
+                        ctx.lineWidth = 0.5;
+                        ctx.stroke();
+                    }
+                }
+            });
+            animFrameId = requestAnimationFrame(drawParticles);
+        }
+
+        resizeCanvas(); createParticles(); drawParticles();
+        window.addEventListener('resize', () => { resizeCanvas(); createParticles(); });
+
+        // === MOBILE MENU ===
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('open');
+            const icon = menuBtn.querySelector('i');
+            if (mobileMenu.classList.contains('open')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-xmark');
+                icon.style.transform = 'rotate(90deg)';
+            } else {
+                icon.classList.add('fa-bars');
+                icon.classList.remove('fa-xmark');
+                icon.style.transform = 'rotate(0deg)';
+            }
+        });
+        document.querySelectorAll('.mobile-nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('open');
+                const icon = menuBtn.querySelector('i');
+                icon.classList.add('fa-bars');
+                icon.classList.remove('fa-xmark');
+                icon.style.transform = 'rotate(0deg)';
+            });
+        });
+
+        // === NAVBAR SCROLL ===
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            navbar.classList.toggle('scrolled', window.scrollY > 20);
+        }, { passive: true });
+
+        // === SCROLL REVEAL (STAGGERED) ===
+        const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry, idx) => {
+                if (entry.isIntersecting) {
+                    // Stagger cards in grids
+                    const parent = entry.target.parentElement;
+                    if (parent && parent.id === 'services-grid') {
+                        const siblings = Array.from(parent.querySelectorAll('.reveal'));
+                        const index = siblings.indexOf(entry.target);
+                        entry.target.style.transitionDelay = `${index * 0.04}s`;
+                    }
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+        revealEls.forEach(el => revealObserver.observe(el));
+
+        // === ANIMATED COUNTERS ===
+        const counters = document.querySelectorAll('.counter');
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const el = entry.target;
+                    const target = +el.dataset.target;
+                    const suffix = el.dataset.suffix || '';
+                    const duration = 2000;
+                    const start = performance.now();
+
+                    function update(now) {
+                        const elapsed = now - start;
+                        const progress = Math.min(elapsed / duration, 1);
+                        // Ease out cubic
+                        const eased = 1 - Math.pow(1 - progress, 3);
+                        const current = Math.floor(eased * target);
+                        el.textContent = current.toLocaleString() + suffix;
+                        if (progress < 1) requestAnimationFrame(update);
+                    }
+                    requestAnimationFrame(update);
+                    counterObserver.unobserve(el);
+                }
+            });
+        }, { threshold: 0.5 });
+        counters.forEach(c => counterObserver.observe(c));
+
+        // === RIPPLE EFFECT ON BUTTONS ===
+        document.querySelectorAll('.ripple-btn').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                const rect = this.getBoundingClientRect();
+                const ripple = document.createElement('span');
+                ripple.classList.add('ripple-effect');
+                const size = Math.max(rect.width, rect.height);
+                ripple.style.width = ripple.style.height = size + 'px';
+                ripple.style.left = (e.clientX - rect.left - size / 2) + 'px';
+                ripple.style.top = (e.clientY - rect.top - size / 2) + 'px';
+                this.appendChild(ripple);
+                setTimeout(() => ripple.remove(), 600);
+            });
+        });
+
+        // === SMOOTH SCROLL for anchor links ===
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    e.preventDefault();
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+    })();
+    </script>
+</body>
+</html>
